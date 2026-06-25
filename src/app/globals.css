@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "PingFang SC";
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-soft: #f5f7fa;
+  --color-surface: #f8fbff;
+  --color-line: #e5eaf2;
+  --color-brand-blue: #0a66ff;
+  --color-brand-blue-dark: #063a9c;
+  --color-brand-cyan: #19c7d4;
+  --color-brand-violet: #6d5dfb;
+  --color-brand-gold: #c9962e;
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-hero: 32px;
+  --radius-pill: 999px;
+  --space-section: clamp(5rem, 8vw, 8.75rem);
+  --space-section-sm: clamp(3.5rem, 6vw, 6rem);
+  --shadow-card: 0 16px 50px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 24px 72px rgba(15, 23, 42, 0.12);
+  --shadow-nav: 0 12px 34px rgba(15, 23, 42, 0.06);
+  --shadow-float: 0 28px 90px rgba(10, 102, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans), "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    Inter, system-ui, sans-serif;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(10, 102, 255, 0.16);
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 xl:px-10;
+  }
+
+  .section-pad {
+    padding-block: var(--space-section);
+  }
+
+  .section-pad-sm {
+    padding-block: var(--space-section-sm);
+  }
+
+  .blue-gradient-text {
+    background: linear-gradient(135deg, #0a66ff 0%, #6d5dfb 52%, #19c7d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .soft-panel {
+    background:
+      radial-gradient(circle at 16% 16%, rgba(25, 199, 212, 0.12), transparent 28%),
+      radial-gradient(circle at 84% 8%, rgba(109, 93, 251, 0.12), transparent 24%),
+      linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(rgba(10, 102, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 102, 255, 0.055) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 42%, black 0%, transparent 72%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
