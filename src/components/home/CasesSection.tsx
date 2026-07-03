@@ -4,6 +4,10 @@ import { AnimatedSection } from "./AnimatedSection";
 import { SectionHeading } from "./SectionHeading";
 
 export function CasesSection() {
+  if (homeContent.cases.length === 0) {
+    return null;
+  }
+
   return (
     <AnimatedSection id="cases" className="bg-soft section-pad">
       <div className="page-shell">

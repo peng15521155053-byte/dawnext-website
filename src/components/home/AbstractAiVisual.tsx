@@ -1,58 +1,116 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { BookOpenCheck, GraduationCap, Network } from "lucide-react";
+import {
+  ArrowDown,
+  Blocks,
+  ClipboardList,
+  Presentation,
+  RefreshCw,
+  UsersRound
+} from "lucide-react";
+
+const stages = [
+  {
+    icon: ClipboardList,
+    title: "合作需求",
+    detail: "对象与招生目标"
+  },
+  {
+    icon: Blocks,
+    title: "课程模块组合",
+    detail: "主题、课时、任务"
+  },
+  {
+    icon: UsersRound,
+    title: "师资团队匹配",
+    detail: "讲师与助教配置"
+  },
+  {
+    icon: Presentation,
+    title: "教学与工作坊交付",
+    detail: "课堂流程与练习"
+  },
+  {
+    icon: RefreshCw,
+    title: "学习成果与复训升级",
+    detail: "复盘、陪跑、迭代"
+  }
+];
+
+const deliverables = ["课程大纲", "讲师手册", "课堂任务", "课后陪跑"];
 
 export function AbstractAiVisual() {
   const shouldReduceMotion = useReducedMotion();
-  const floatAnimation = shouldReduceMotion
-    ? undefined
-    : {
-        y: [0, -12, 0],
-        rotate: [0, 1.5, 0]
-      };
 
   return (
-    <div className="relative h-[180px] w-full overflow-hidden rounded-hero border border-white/80 bg-white shadow-card sm:h-[300px] lg:h-[520px]">
-      <div className="absolute inset-0 soft-panel" />
-      <div className="absolute inset-0 subtle-grid opacity-80" />
-      <div className="absolute inset-x-8 bottom-6 h-20 rounded-pill bg-gradient-to-r from-brand-blue/10 via-brand-cyan/10 to-brand-violet/10 blur-xl" />
-      <motion.div
-        className="absolute left-1/2 top-1/2 h-28 w-40 -translate-x-1/2 -translate-y-1/2 rounded-[1.75rem] border border-white bg-white shadow-float sm:h-44 sm:w-60 sm:rounded-[2rem] lg:h-60 lg:w-80"
-        animate={floatAnimation}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <div className="absolute inset-4 rounded-[1.5rem] bg-gradient-to-br from-brand-blue/12 via-white to-brand-cyan/16" />
-        <div className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-blue to-brand-violet text-base font-semibold text-white shadow-[0_16px_42px_rgba(10,102,255,0.28)] sm:h-20 sm:w-20 sm:text-2xl lg:h-24 lg:w-24">
-          AI
+    <div className="relative h-[320px] w-full overflow-hidden rounded-hero border border-white/80 bg-white shadow-card sm:h-[400px] lg:h-[520px]">
+      <div className="absolute inset-0 bg-[linear-gradient(145deg,#ffffff_0%,#f7fbff_58%,#eef6ff_100%)]" />
+      <div className="absolute inset-0 subtle-grid opacity-70" />
+
+      <div className="relative grid h-full min-w-0 content-start gap-3 p-4 sm:p-6 lg:grid-cols-[1fr_1.05fr] lg:content-center lg:gap-6 lg:p-8">
+        <div className="hidden min-w-0 flex-col justify-between gap-3 lg:flex">
+          <div className="rounded-[1.5rem] border border-line bg-white/92 p-4 shadow-[0_12px_34px_rgba(15,23,42,0.05)] lg:p-5">
+            <p className="text-xs font-semibold text-brand-blue">AI 课程项目引擎</p>
+            <h2 className="mt-2 text-lg font-semibold leading-tight text-ink sm:text-xl lg:text-2xl">
+              从热点选题到课程交付闭环
+            </h2>
+            <p className="mt-2 hidden text-sm leading-6 text-muted lg:block">
+              把机构需求拆解为可组合的课程模块、师资角色与教学任务。
+            </p>
+          </div>
+
+          <motion.div
+            className="hidden rounded-[1.75rem] border border-white bg-white p-4 shadow-float lg:block lg:p-5"
+            animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <span className="text-sm font-semibold text-ink">课程产品包</span>
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-blue">
+                可复制交付
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {deliverables.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-2xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
-        <div className="absolute left-5 top-6 h-2 w-24 rounded-full bg-brand-blue/18 sm:w-32" />
-        <div className="absolute bottom-6 right-5 h-2 w-20 rounded-full bg-brand-cyan/20 sm:w-28" />
-      </motion.div>
-      <motion.div
-        className="absolute left-[10%] top-[18%] flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-cyan/70 to-white text-brand-blue shadow-[0_16px_36px_rgba(25,199,212,0.22)] sm:h-20 sm:w-20"
-        animate={shouldReduceMotion ? undefined : { y: [0, 10, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <BookOpenCheck className="h-5 w-5 sm:h-8 sm:w-8" aria-hidden />
-      </motion.div>
-      <motion.div
-        className="absolute bottom-[17%] right-[10%] flex h-14 w-14 items-center justify-center rounded-full border border-brand-violet/20 bg-white text-brand-violet shadow-[0_18px_42px_rgba(109,93,251,0.16)] sm:h-24 sm:w-24"
-        animate={shouldReduceMotion ? undefined : { y: [0, -10, 0] }}
-        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <Network className="h-5 w-5 sm:h-8 sm:w-8" aria-hidden />
-      </motion.div>
-      <div className="absolute right-[24%] top-[14%] hidden h-12 w-12 items-center justify-center rounded-2xl border border-brand-blue/10 bg-white text-brand-blue shadow-[0_14px_36px_rgba(10,102,255,0.12)] sm:flex">
-        <GraduationCap className="h-6 w-6" aria-hidden />
-      </div>
-      <div className="absolute bottom-[18%] left-1/2 h-20 w-[72%] -translate-x-1/2 rounded-[50%] border border-brand-blue/10" />
-      <div className="absolute bottom-[24%] left-1/2 h-12 w-[54%] -translate-x-1/2 rounded-[50%] border border-brand-cyan/12" />
-      <div className="absolute right-8 top-8 hidden rounded-full border border-white bg-white px-4 py-2 text-xs font-medium text-brand-blue shadow-card sm:block">
-        教学场景
-      </div>
-      <div className="absolute bottom-10 left-8 hidden rounded-full border border-white bg-white px-4 py-2 text-xs font-medium text-brand-blue shadow-card sm:block">
-        能力成长
+
+        <div className="grid min-w-0 content-center gap-1.5 sm:gap-2 lg:gap-3">
+          {stages.map((stage, index) => {
+            const Icon = stage.icon;
+            const isLast = index === stages.length - 1;
+
+            return (
+              <div key={stage.title} className="min-w-0">
+                <div className="grid min-w-0 grid-cols-[2.25rem_1fr] items-center gap-3 rounded-2xl border border-line bg-white/94 px-3 py-1.5 shadow-[0_10px_28px_rgba(15,23,42,0.045)] sm:py-2 lg:grid-cols-[2.75rem_1fr] lg:px-4 lg:py-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(135deg,rgba(10,102,255,0.12),rgba(25,199,212,0.12))] text-brand-blue lg:h-11 lg:w-11 lg:rounded-2xl">
+                    <Icon className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="whitespace-nowrap text-sm font-semibold text-ink lg:text-base">
+                      {stage.title}
+                    </p>
+                    <p className="hidden text-xs leading-5 text-muted lg:block">{stage.detail}</p>
+                  </div>
+                </div>
+                {!isLast ? (
+                  <div className="flex h-2.5 items-center justify-center text-brand-blue/42 sm:h-3 lg:h-4">
+                    <ArrowDown className="h-3 w-3" aria-hidden />
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -38,9 +38,6 @@ export function CtaSection() {
                 提交需求
               </div>
             </div>
-            <p className="mt-3 text-xs leading-6 text-muted">
-              表单为初版视觉占位，真实联系方式与提交方式待补充后接入。
-            </p>
           </div>
         </div>
       </div>

@@ -31,7 +31,7 @@ export function SiteHeader() {
 
         <div className="hidden lg:block">
           <ButtonLink href="#contact" variant="secondary" className="min-h-10 px-5">
-            咨询合作
+            获取合作方案
           </ButtonLink>
         </div>
 
@@ -71,7 +71,7 @@ export function SiteHeader() {
                 className="mt-2 rounded-full bg-brand-blue px-4 py-3 text-center text-sm font-semibold text-white"
                 onClick={() => setOpen(false)}
               >
-                咨询合作
+                获取合作方案
               </Link>
             </nav>
           </motion.div>

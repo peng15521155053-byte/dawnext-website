@@ -27,9 +27,6 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs leading-6 text-white/48">
-          备案、地址、联系电话、二维码等信息需在获得真实资料后补充。
-        </div>
       </div>
     </footer>
   );

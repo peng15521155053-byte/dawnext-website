@@ -1,43 +1,36 @@
 export const homeContent = {
   brand: "旦天科技",
   nav: [
-    { label: "核心服务", href: "#services" },
-    { label: "解决方案", href: "#audiences" },
-    { label: "专业方向", href: "#disciplines" },
-    { label: "合作流程", href: "#process" },
-    { label: "案例展示", href: "#cases" }
+    { label: "合作服务", href: "#services" },
+    { label: "课程体系", href: "#services" },
+    { label: "服务对象", href: "#audiences" },
+    { label: "专业能力", href: "#disciplines" },
+    { label: "合作流程", href: "#process" }
   ],
   hero: {
-    eyebrow: "AI 教育科技服务",
-    title: "面向未来学习场景的 AI 教育科技服务",
-    highlight: "让 AI 能力进入真实教学、培训与成长场景。",
+    eyebrow: "AI 课程研发与项目交付服务",
+    title: "把 AI 热点\n变成可招生、可交付、\n可复购的课程产品",
+    highlight: "面向机构合作的 AI 课程产品化服务。",
     description:
-      "旦天科技为企业、学校、机构合作方和个人学习者提供 AI 技术培训、应用咨询与教育解决方案，帮助不同组织稳健地理解、使用和落地 AI。",
-    primaryCta: "预约咨询",
-    secondaryCta: "了解服务",
-    audiences: ["企业团队", "学校与机构", "合作伙伴", "个人学习者"]
+      "旦天科技面向教育机构、培训机构、企业组织与社区学习场景，\n提供课程共建、师资配置、教学实施与运营支持的一体化服务。",
+    primaryCta: "获取合作方案",
+    secondaryCta: "查看课程体系"
   },
-  proofNote: "认证、荣誉、合作案例和经营数据需在获得真实资料并核验后展示。",
   trust: [
     {
-      icon: "brain",
-      title: "AI 技术能力",
-      description: "围绕大模型应用、智能体工作流和 AI 工具链，提供可落地的学习与实践路径。"
+      icon: "handshake",
+      title: "研究院合作与资源协同",
+      description: "依托研究院、高校、学会及产业专家资源，协同建设 AI 素养与技能课程。"
     },
     {
       icon: "graduation",
-      title: "教育专业度",
-      description: "面向不同学习对象设计课程结构、训练任务和交付方式，兼顾理解、练习与应用。"
+      title: "跨学科师资团队",
+      description: "覆盖教育、企业管理、技术开发、营销内容、视觉艺术与合规治理等领域。"
     },
     {
-      icon: "shield",
-      title: "服务可靠性",
-      description: "从需求沟通到方案设计、交付执行和复盘支持，保持清晰透明的合作节奏。"
-    },
-    {
-      icon: "badge",
-      title: "资质与荣誉",
-      description: "相关认证、荣誉和重要资质信息将在核验真实资料后展示。"
+      icon: "layers",
+      title: "标准化课程与交付",
+      description: "围绕课程体系、案例库、模板包、课堂流程与课后机制形成模块化交付能力。"
     }
   ],
   services: [
@@ -160,23 +153,11 @@ export const homeContent = {
       description: "为持续学习、内部推广或后续项目提供延展服务。"
     }
   ],
-  cases: [
-    {
-      label: "待补充真实案例",
-      title: "企业培训案例",
-      description: "可在获得授权后展示合作背景、服务内容、交付方式和可公开成果。"
-    },
-    {
-      label: "待补充真实案例",
-      title: "学校/机构项目",
-      description: "可在核验后展示课程共建、教师研修、学生实践等真实项目资料。"
-    },
-    {
-      label: "待补充真实素材",
-      title: "学习者成长故事",
-      description: "可在获得授权后展示学习路径、作品片段和阶段性反馈。"
-    }
-  ],
+  cases: [] as Array<{
+    label: string;
+    title: string;
+    description: string;
+  }>,
   cta: {
     eyebrow: "开始一次清晰的 AI 教育合作沟通",
     title: "把真实需求讲清楚，再一起设计适合的 AI 教育方案。",
@@ -199,7 +180,7 @@ export const homeContent = {
       },
       {
         title: "信息",
-        links: ["案例资料待补充", "资质信息待核验", "联系方式待补充"]
+        links: ["合作服务", "课程方向", "合作流程"]
       }
     ]
   }
